@@ -33,7 +33,7 @@ use macroquad::{color::*, text::load_ttf_font, ui::*};
 
 pub async fn ui_skin() -> Skin {
     let font = load_ttf_font(
-        "/home/ruls/Documentos/pruebas/naves/src/font/press-start-2p-latin-400-normal.ttf",
+        "./src/font/press-start-2p-latin-400-normal.ttf",
     )
     .await
     .unwrap();
