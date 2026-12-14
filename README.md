@@ -11,13 +11,6 @@ Juego de naves en 2D hecho en Rust con [macroquad](https://macroquad.rs/) y [hec
 
 Mejoras previstas, en orden aproximado.
 
-### Fase 0: Base estable
-- Corregir la carga de la fuente para que no dependa de la carpeta de ejecución.
-- Quitar el número de vida que se muestra sobre los asteroides.
-- Eliminar código de respaldo no utilizado.
-- Reemplazar límites fijos en la barra de vida.
-- Centralizar constantes de pantalla y de vida.
-
 ### Fase 1: Jugabilidad
 - Puntaje y récord de la sesión.
 - Movimiento basado en el tiempo entre frames.
@@ -43,10 +36,7 @@ Mejoras previstas, en orden aproximado.
 - Niveles de dificultad en el menú.
 
 ### Fase 5: Calidad técnica
-- Tests de la lógica de colisiones, daño, puntaje y oleadas.
 - Compilación para navegador (WASM).
-- Integración continua con GitHub Actions.
-- Renombrar el módulo `entitys` a `entities`.
 
 ## Estado
 
