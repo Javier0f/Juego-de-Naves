@@ -2,7 +2,7 @@ pub enum GameState {
     RUN,
     END,
     MENU,
-    PAUSE,
+    QUIT,
 }
 
 pub struct Game {
@@ -20,7 +20,7 @@ impl Game {
         match state {
             1 => self.state = GameState::RUN,
             2 => self.state = GameState::MENU,
-            3 => self.state = GameState::PAUSE,
+            3 => self.state = GameState::QUIT,
             4 => self.state = GameState::END,
             _ => println!("state not found"),
         }

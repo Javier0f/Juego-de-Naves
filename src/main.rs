@@ -12,6 +12,7 @@ use collision::*;
 use entitys::{asteroids::*, bullets::*, particles::*, player::*};
 use lifebar::*;
 use states::{game_state::*, menu::*};
+
 use ui_style::*;
 
 #[macroquad::main("Nave")]
@@ -36,9 +37,11 @@ async fn main() {
     let mut retro_camera = Camera2D::from_display_rect(Rect::new(0.0, 0.0, 1920.0, 1080.0));
     retro_camera.render_target = Some(render_target.clone());
 
-    let skin1 = ui_skin().await;
+    let _default_skin = root_ui().default_skin().clone();
 
-    root_ui().push_skin(&skin1);
+    let skin = ui_skin();
+
+    root_ui().push_skin(&skin);
 
     loop {
         let dt = get_frame_time();
@@ -61,7 +64,9 @@ async fn main() {
             GameState::END => {
                 end(&mut game, &mut world, &mut particle_system);
             },
-            _ => (),
+            GameState::QUIT => {
+                break
+            }
         }
 
         set_default_camera();
