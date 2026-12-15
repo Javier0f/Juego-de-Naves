@@ -43,6 +43,8 @@ async fn main() {
 
     root_ui().push_skin(&skin);
 
+    //game.switch(4);
+
     loop {
         let dt = get_frame_time();
         set_camera(&retro_camera);
