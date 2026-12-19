@@ -6,14 +6,16 @@ mod components;
 mod entitys;
 mod lifebar;
 mod states;
-mod ui_style;
+//mod ui_style;
+mod config;
 
 use collision::*;
 use entitys::{asteroids::*, bullets::*, particles::*, player::*};
 use lifebar::*;
+use config::*;
 use states::{game_state::*, menu::*};
 
-use ui_style::*;
+//use ui_style::*;
 
 #[macroquad::main("Nave")]
 async fn main() {
@@ -24,6 +26,8 @@ async fn main() {
     let mut particle_system = ParticlesSystem::new(&mut world);
 
     let mut game = Game::new();
+
+    let mut config = Config::new();
 
     let mut cooldown: u8 = 0;
 
@@ -37,11 +41,11 @@ async fn main() {
     let mut retro_camera = Camera2D::from_display_rect(Rect::new(0.0, 0.0, 1920.0, 1080.0));
     retro_camera.render_target = Some(render_target.clone());
 
-    let _default_skin = root_ui().default_skin().clone();
+    /*let _default_skin = root_ui().default_skin().clone();
 
     let skin = ui_skin();
 
-    root_ui().push_skin(&skin);
+    root_ui().push_skin(&skin);*/
 
     //game.switch(4);
 
@@ -65,7 +69,10 @@ async fn main() {
             }
             GameState::END => {
                 end(&mut game, &mut world, &mut particle_system);
-            },
+            }
+            GameState::OPTION => {
+                option(&mut game, &mut config);
+            }
             GameState::QUIT => {
                 break
             }

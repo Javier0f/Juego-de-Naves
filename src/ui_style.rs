@@ -23,14 +23,12 @@ pub fn ui_skin() -> Skin {
     .with_font(&font)
     .unwrap()
     .text_color(Color::from_rgba(180, 180, 120, 255))
-    .font_size(30)
+    .font_size(15)
     .build();
 
     let window_style = root_ui()
     .style_builder()
     .color(color_fill)
-    .background_margin(RectOffset::new(20.0, 20.0, 5.0, 5.0))
-    .margin(RectOffset::new(-20.0, -30.0, 0.0, 0.0))
     .build();
 
     let button_style = root_ui()
@@ -41,10 +39,20 @@ pub fn ui_skin() -> Skin {
     .with_font(&font)
     .unwrap()
     .text_color(Color::from_rgba(180, 180, 100, 255))
-    .font_size(25)
+    .font_size(15)
+    .build();
+
+    let checkbox_style = root_ui()
+    .style_builder()
+    .color(RED)
+    .text_color(RED)
+    .with_font(&font)
+    .unwrap()
+    .font_size(12)
     .build();
 
     return Skin {
+        checkbox_style,
         window_style,
         button_style,
         label_style,

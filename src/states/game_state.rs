@@ -2,6 +2,7 @@ pub enum GameState {
     RUN,
     END,
     MENU,
+    OPTION,
     QUIT,
 }
 
@@ -22,6 +23,7 @@ impl Game {
             2 => self.state = GameState::MENU,
             3 => self.state = GameState::QUIT,
             4 => self.state = GameState::END,
+            5 => self.state = GameState::OPTION,
             _ => println!("state not found"),
         }
     }
