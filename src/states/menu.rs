@@ -5,7 +5,7 @@ use macroquad::{
     window::{screen_height, screen_width},
 };
 
-use crate::entitys::{asteroids::*, particles::*, player::*};
+use crate::entities::{asteroids::*, particles::*, player::*};
 use crate::states::game_state::Game;
 use crate::config::*;
 
@@ -61,25 +61,42 @@ pub fn option(game: &mut Game, conf: &mut Config){
         (screen_height() - win_size.y) / 2.0,
     );
 
+    let mut count_enemies: f32 = conf.enemies as f32;
+
     root_ui().window(hash!(), win_pose, win_size, |ui| {
 
-        if widgets::Button::new("<Volver")
-            .size(vec2(200.0, 40.0))
+        if widgets::Button::new("<Volver]")
+            .size(vec2(145.0, 40.0))
             .position(vec2(0.0, 0.0))
             .ui(ui)
             {
                 game.switch(2)
             }
 
-        widgets::Checkbox::new(hash!())
-            .size(vec2(30.0, 30.0))
-            .pos(vec2(30.0, 60.0))
-            .label("Particulas")
-            .ui(ui, &mut conf.particle);
+        widgets::Label::new("Cantidad enemigos")
+        .size(vec2(20.0, 20.0))
+        .position(vec2(55.0, 55.0))
+        .ui(ui);
 
-        if widgets::Button::new("Mostrar")
-            .size(vec2(190.0, 53.0))
-            .position(vec2(0.0, 240.0))
+        widgets::Group::new(hash!(), vec2(290.0, 30.0))
+        .position(vec2(5.0, 70.0))
+        .ui(ui, |g_ui|{
+            let ranger = 0f32..30f32;
+            widgets::Slider::new(hash!(), ranger.clone())
+            .label_width(30.0)
+            .ui(g_ui, &mut count_enemies);
+            conf.enemies = count_enemies as u8;
+        });
+
+        widgets::Checkbox::new(hash!())
+        .size(vec2(30.0, 30.0))
+        .pos(vec2(25.0, 110.0))
+        .label("Particulas")
+        .ui(ui, &mut conf.particle);
+
+        if widgets::Button::new("[Mostrar]")
+            .size(vec2(145.0, 40.0))
+            .position(vec2(155.0, 0.0))
             .ui(ui)
             {
                 conf.show()
@@ -99,8 +116,8 @@ pub fn end(game: &mut Game, world: &mut World, particlesys: &mut ParticlesSystem
     root_ui().window(hash!(), win_pose, win_size, |ui|{
 
         widgets::Label::new("Game Over")
-        .size(vec2(200.0, 50.0))
-        .position(vec2(50.0, -10.0))
+        .size(vec2(50.0, 50.0))
+        .position(vec2(125.0, 20.0))
         .ui(ui);
 
         if widgets::Button::new("Reiniciar")

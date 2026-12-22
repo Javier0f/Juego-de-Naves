@@ -3,14 +3,14 @@ use macroquad::{prelude::*, ui::root_ui};
 
 mod collision;
 mod components;
-mod entitys;
+mod entities;
 mod lifebar;
 mod states;
 //mod ui_style;
 mod config;
 
 use collision::*;
-use entitys::{asteroids::*, bullets::*, particles::*, player::*};
+use entities::{asteroids::*, bullets::*, particles::*, player::*};
 use lifebar::*;
 use config::*;
 use states::{game_state::*, menu::*};
