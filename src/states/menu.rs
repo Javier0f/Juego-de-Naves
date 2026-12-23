@@ -123,7 +123,7 @@ pub fn run(game: &mut Game, config: &Config, world: &mut World, particles: &mut 
     render(world);
     movement(world, dt);
     collision_system(world);
-    //lifebar(world, game);
+    lifebar(world, game);
 }
 
 pub fn end(game: &mut Game, world: &mut World, particlesys: &mut ParticlesSystem, config: &Config) {
