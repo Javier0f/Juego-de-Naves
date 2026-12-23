@@ -8,12 +8,14 @@ pub enum GameState {
 
 pub struct Game {
     pub state: GameState,
+    pub init: bool,
 }
 
 impl Game {
     pub fn new() -> Game {
         Game {
             state: GameState::MENU,
+            init: true,
         }
     }
 

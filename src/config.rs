@@ -14,7 +14,7 @@ impl Config{
         }
     }
 
-    pub fn show(&self){
+    pub fn _show(&self){
         println!("{:#?}", self.enemies);
         println!("{:#?}", self.particle);
     }
