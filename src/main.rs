@@ -58,7 +58,7 @@ async fn main() {
                 run(&mut game, &config,&mut world,&mut particle_system,&mut cooldown, dt)
             }
             GameState::MENU => {
-                main_menu(&mut game);
+                main_menu_v2(&mut game);
             }
             GameState::END => {
                 end(&mut game, &mut world, &mut particle_system, &config);

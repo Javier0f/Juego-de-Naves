@@ -14,17 +14,6 @@ pub fn lifebar(world: &mut World, game: &mut Game) {
     let mut rot: f32 = 0.0;
     let mut life: f32 = 0.0;
 
-    //let mut asteroid_pos = [(vec2(0.0, 0.0), 0.0); 30];
-
-    /*
-    world
-        .query::<With<(&Position, &Size), &Asteroid>>()
-        .iter()
-        .for_each(|(pos, size)| {
-            asteroid_pos[index] = (pos.0, size.0);
-            index += 1;
-        });*/
-
     let asteroid_pos: Vec<(Vec2, f32)> = world
         .query::<With<(&Position, &Size), &Asteroid>>()
         .iter()
